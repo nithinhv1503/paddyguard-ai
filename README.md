@@ -1,9 +1,9 @@
 # 🌾 PaddyGuard AI
 
-**PaddyGuard AI** is an intelligent web application designed for the fast and accurate detection of paddy (rice) leaf diseases. It is built using Python, deep learning (transfer learning with MobileNetV2), and a responsive Flask web backend.
+**PaddyGuard AI** is an intelligent web application that identifies paddy (rice) leaf conditions from a photo. It is built using Python, deep learning (transfer learning with MobileNetV2), and a responsive Flask web backend.
 
 ## ✨ Features
-*   **Highly Accurate AI Model:** Instantly detects key paddy diseases/pests (e.g., Bacterial Leaf Blight, Brown Spot, Rice Hispa) and healthy leaves.
+*   **Image Classification Model:** Classifies a leaf as Bacterial Leaf Blight, Brown Spot, Rice Hispa or healthy.
 *   **Beautiful UI/UX:** A state-of-the-art UI with glassmorphism, smooth animations, and instantaneous diagnostic feedback.
 *   **Dynamic Intelligence:** Recommends immediate actionable treatments and precautions dynamically based on the detected crop ailment.
 
