@@ -34,7 +34,7 @@
       AI-Powered Detection
     </div>
     <h1>Protect Your Paddy Crops with <span class="gradient-text">Intelligent AI</span></h1>
-    <p>Instantly detect paddy leaf diseases using deep learning. Upload a leaf image and get an accurate diagnosis in seconds.</p>
+    <p>Instantly detect paddy leaf diseases using deep learning. Upload a leaf image to get a predicted condition and basic guidance.</p>
     <div class="hero-actions">
       <a href="/upload" class="btn btn-primary" id="hero-cta">
         🔬 Start Detection
@@ -48,10 +48,6 @@
 
 <!-- Stats Bar -->
 <div class="stats-bar">
-  <div class="stat">
-    <div class="stat-value" id="stat-accuracy">93%</div>
-    <div class="stat-label">Model Accuracy</div>
-  </div>
   <div class="stat">
     <div class="stat-value">4</div>
     <div class="stat-label">Disease Classes</div>
@@ -70,7 +66,7 @@
 <section class="section" id="diseases">
   <div class="section-header">
     <h2>🌿 Paddy Leaf Diseases</h2>
-    <p>Our AI model is trained to identify these common paddy leaf diseases with high accuracy.</p>
+    <p>Our AI model is trained to identify these common paddy leaf diseases.</p>
   </div>
 
   <div class="disease-grid">
@@ -168,7 +164,7 @@
       <div class="step-num"></div>
       <div class="step-icon">🤖</div>
       <h3>AI Analyzes</h3>
-      <p>Our CNN model processes the image and classifies the disease with high accuracy.</p>
+      <p>Our CNN model processes the image and classifies the disease.</p>
     </div>
     <div class="step-card" id="step-result">
       <div class="step-num"></div>
@@ -197,39 +193,6 @@ const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.scrollY > 40);
 });
-
-// Animate stats on scroll
-const statValues = document.querySelectorAll('.stat-value');
-const statsBar = document.querySelector('.stats-bar');
-let statsAnimated = false;
-
-function animateValue(el, end, duration) {
-  const isPercent = end.toString().includes('%');
-  const numericEnd = parseInt(end);
-  if (isNaN(numericEnd)) return;
-  let start = 0;
-  const startTime = performance.now();
-  function update(currentTime) {
-    const elapsed = currentTime - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    const current = Math.floor(eased * numericEnd);
-    el.textContent = current + (isPercent ? '%' : '');
-    if (progress < 1) requestAnimationFrame(update);
-  }
-  requestAnimationFrame(update);
-}
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting && !statsAnimated) {
-      statsAnimated = true;
-      animateValue(document.getElementById('stat-accuracy'), '93%', 1500);
-    }
-  });
-}, { threshold: 0.5 });
-
-if (statsBar) observer.observe(statsBar);
 
 // Scroll reveal for disease cards
 const revealElements = document.querySelectorAll('.disease-card, .step-card');
